@@ -1,0 +1,24 @@
+{
+  "upstream": [],
+  "responsesUpstream": [
+    {
+      "baseUrl": "https://api.deepseek.com",
+      "apiKeys": ["{{DEEPSEEK_API_KEY}}"],
+      "serviceType": "openai",
+      "name": "Deepseek",
+      "modelMapping": {
+        "gpt-5.5": "deepseek-v4-pro"
+      },
+      "reasoningParamStyle": "reasoning",
+      "normalizeNonstandardChatRoles": true,
+      "codexToolCompat": false,
+      "priority": 0,
+      "status": "active",
+      "autoBlacklistBalance": true,
+      "normalizeMetadataUserId": true
+    }
+  ],
+  "geminiUpstream": [],
+  "fuzzyModeEnabled": true,
+  "stripBillingHeader": true
+}

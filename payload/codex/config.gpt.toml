@@ -1,0 +1,67 @@
+model = "gpt-5.5"
+model_reasoning_effort = "medium"
+
+[projects]
+[projects."{{USERPROFILE_LOWER}}"]
+trust_level = "trusted"
+
+[tui]
+
+[tui.model_availability_nux]
+"gpt-5.5" = 3
+
+[windows]
+sandbox = "elevated"
+
+[marketplaces]
+
+[marketplaces.openai-bundled]
+last_updated = "2026-05-30T12:14:17Z"
+source_type = "local"
+source = '\\?\{{USERPROFILE}}\.codex\.tmp\bundled-marketplaces\openai-bundled'
+
+[marketplaces.openai-primary-runtime]
+last_updated = "2026-05-29T16:36:32Z"
+source_type = "local"
+source = '\\?\{{USERPROFILE}}\.cache\codex-runtimes\codex-primary-runtime\plugins\openai-primary-runtime'
+
+[plugins]
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[features]
+js_repl = false
+
+[mcp_servers]
+
+[mcp_servers.node_repl]
+args = []
+command = '{{CODEX_BIN_DIR}}\node_repl.exe'
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = ""
+NODE_REPL_NODE_PATH = '{{CODEX_NODE_PATH}}\node.exe'
+NODE_REPL_TRUSTED_CODE_PATHS = '{{USERPROFILE}}\.codex'
+CODEX_HOME = '{{USERPROFILE}}\.codex'
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "0b0d41e7a14a4903d2f95b0b3f427ed796b12c8edca2fa392a03df43997075ae,e13c388c2427308a68dffc803e1f28316077b719672e4518a621ae6ab56ad7cf"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+CODEX_CLI_PATH = '{{CODEX_CLI_PATH}}'
+
+[desktop]
+localeOverride = "zh-CN"
+appearanceTheme = "dark"

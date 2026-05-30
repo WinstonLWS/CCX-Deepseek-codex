@@ -1,0 +1,10 @@
+# Inno Setup build artifacts
+*.bak
+
+# Large binary payloads (already compressed inside CCX-Setup.exe)
+payload/ccx/ccx-windows-amd64.exe
+payload/ccx/cc-switch.exe
+payload/ccx/CCX-Desktop-Setup.exe
+
+# Inno Setup compiler cache
+*.dcu

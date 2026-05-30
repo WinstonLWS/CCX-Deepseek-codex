@@ -1,0 +1,95 @@
+model = "gpt-5.5"
+model_provider = "ccx-deepseek"
+review_model = "gpt-5.4"
+model_reasoning_effort = "medium"
+disable_response_storage = true
+
+[model_providers]
+
+[model_providers.ccx-deepseek]
+base_url = "http://127.0.0.1:3000/v1"
+env_key = "CCX_API_KEY"
+name = "CCX + DeepSeek"
+wire_api = "responses"
+
+[model_providers.openai-custom]
+base_url = "https://api.openai.com/v1"
+env_key = "OPENAI_API_KEY"
+name = "OpenAI Official"
+wire_api = "responses"
+
+[shell_environment_policy]
+inherit = "core"
+
+[shell_environment_policy.set]
+ANTHROPIC_AUTH_TOKEN = "{{ANTHROPIC_AUTH_TOKEN}}"
+ANTHROPIC_BASE_URL = "https://api.deepseek.com/anthropic"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "{{ANTHROPIC_MODEL}}"
+ANTHROPIC_DEFAULT_OPUS_MODEL = "{{ANTHROPIC_MODEL}}"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "{{ANTHROPIC_MODEL}}"
+ANTHROPIC_MODEL = "{{ANTHROPIC_MODEL}}"
+ANTHROPIC_REASONING_MODEL = "{{ANTHROPIC_MODEL}}"
+
+[projects]
+[projects."{{USERPROFILE_LOWER}}"]
+trust_level = "trusted"
+
+[tui]
+
+[tui.model_availability_nux]
+"gpt-5.5" = 3
+
+[windows]
+sandbox = "elevated"
+
+[marketplaces]
+
+[marketplaces.openai-bundled]
+last_updated = "2026-05-29T16:36:16Z"
+source_type = "local"
+source = '\\?\{{USERPROFILE}}\.codex\.tmp\bundled-marketplaces\openai-bundled'
+
+[marketplaces.openai-primary-runtime]
+last_updated = "2026-05-29T16:36:32Z"
+source_type = "local"
+source = '\\?\{{USERPROFILE}}\.cache\codex-runtimes\codex-primary-runtime\plugins\openai-primary-runtime'
+
+[plugins]
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[features]
+js_repl = false
+
+[mcp_servers]
+
+[mcp_servers.node_repl]
+type = "stdio"
+command = '{{CODEX_BIN_DIR}}\node_repl.exe'
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+BROWSER_USE_MARKETPLACE_NAME = "openai-bundled"
+CODEX_CLI_PATH = '{{CODEX_CLI_PATH}}'
+CODEX_HOME = '{{USERPROFILE}}\.codex'
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = ""
+NODE_REPL_NODE_PATH = '{{CODEX_NODE_PATH}}\node.exe'
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "167fdf579477181fba1773c1efb067b00c5a64fe85dafb50a2001bde198dc739"
+NODE_REPL_TRUSTED_CODE_PATHS = '{{USERPROFILE}}\.codex'
+NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "BROWSER_USE_MARKETPLACE_NAME"
+
+[desktop]
+localeOverride = "zh-CN"
+appearanceTheme = "dark"
